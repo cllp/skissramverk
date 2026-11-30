@@ -203,7 +203,10 @@ Kopiera inte ramverkskoden dit. Använd den gemensamma källan.
 Viktiga filer i detta repo:
 
 - `render.js`: kommandoraden, läser specen, startar Chrome och skriver utdata.
-- `lib/build-html.js`: bygger HTML för sidor och komponenter.
+- `lib/bygg.js`: ritarens kärna. Bygger HTML för sidor och komponenter, utan filsystem, så att samma kod körs i Node och i webbläsaren.
+- `lib/build-html.js`: Node-skalet runt kärnan. Läser ikoner, bilder, typsnitt, stilar och skript ur filsystemet.
+- `dist/skiss-webb.js`: kärnan med stilar, typsnitt och skript i en fil, för webbsidor. Genereras med `npm run webb`.
+- `scripts/prov.js`: proven (`npm test`), bland dem att paketet ger samma HTML som Node för varje exempel.
 - `lib/accents.js`: mäter element, ritar accenter och utför QA i webbläsaren.
 - `lib/rough.js`: biblioteket för skissade linjer.
 - `tokens.css`: grundpalett, typsnitt, typstorlekar och sidmått.
@@ -213,6 +216,28 @@ Viktiga filer i detta repo:
 - `skills/skissramverk/SKILL.md`: detaljerad arbetsinstruktion och specguide.
 - `AGENTS.md`: gemensamma instruktioner för alla agenter.
 - `.claude-plugin/`: registrering av skillen för Claude Code.
+
+## Rita i webbläsaren
+
+Samma spec kan ritas live på en webbsida, utan server och utan nät, med samma kod som renderaren använder före PNG och PDF.
+Det är grunden för ritytan där en människa och en agent bygger en sida tillsammans (cllp/lifehub.app#989).
+
+```html
+<iframe id="sida" style="width:1600px;height:1131px;border:0"></iframe>
+<script src="dist/skiss-webb.js"></script>
+<script>
+  Skiss.rita(document.getElementById("sida"), spec, { ikon: (namn) => minaIkoner[namn] })
+    .then(({ sidor, fel, rapport }) => console.log(sidor, "sidor,", fel, "fel i QA"));
+</script>
+```
+
+- `Skiss.html(spec, källor)` ger hela HTML-dokumentet som en sträng, byte för byte samma som i Node.
+- `Skiss.rita(iframe, spec, källor)` ritar dokumentet i iframen och kör mätningen, accenterna och QA:n där. Svaret bär QA-rapporten.
+- **Ikoner och bilder ger värden.** Paketet bär inte alla ikoner. `ikon(namn)` ska ge en lucide-svg som text, och `bild(src)` en data-adress
+  för en bild som inte redan är en data- eller https-adress. Saknas källan är det ett fel, aldrig en tom ruta.
+- Profilen LifeHub har sina typsnitt i paketet och ser likadan ut överallt. Redaktionell använder systemets DejaVu-typsnitt, som i Node, så
+  på en dator utan dem väljer webbläsaren ett annat typsnitt.
+- Ändras `lib/bygg.js`, en stil eller ett skript: kör `npm run webb` och checka in `dist/skiss-webb.js`. `npm test` säger till om den glömts.
 
 ## Underhåll och vidareutveckling
 
