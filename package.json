@@ -8,7 +8,9 @@
  },
  "scripts": {
   "render": "node render.js",
-  "exempel": "node render.js examples/exempel-neutralt.json out && node render.js examples/exempel-bilder.json out && node render.js examples/exempel-lifehub.json out && node render.js examples/exempel-dagplan.json out"
+  "exempel": "node render.js examples/exempel-neutralt.json out && node render.js examples/exempel-bilder.json out && node render.js examples/exempel-lifehub.json out && node render.js examples/exempel-dagplan.json out",
+  "webb": "node scripts/bygg-webb.js",
+  "test": "node scripts/prov.js"
  },
  "dependencies": {
   "@fontsource-variable/jost": "5.3.0",
@@ -24,6 +26,7 @@
  "files": [
   "render.js",
   "lib/",
+  "dist/",
   "tokens.css",
   "skiss.css",
   "profiler/",
@@ -31,5 +34,6 @@
  ],
  "engines": {
   "node": ">=18"
- }
+ },
+ "browser": "dist/skiss-webb.js"
 }

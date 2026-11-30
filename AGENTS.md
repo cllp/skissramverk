@@ -67,7 +67,8 @@ Hela arbetssättet, stilreglerna, specens form och komponenterna står i
 
 - Ändringar i ramverket (komponenter, tokens, QA) görs med en liten PR här, med
   ett neutralt exempel i `examples/` som visar ändringen.
-- Rendera alla exempel innan PR: `npm install && npm run exempel`. QA ska säga "inga fel".
+- Rendera alla exempel innan PR: `npm install && npm run exempel`. QA ska säga "inga fel". Kör också `npm test`, som
+  prövar att webbläsarpaketet (`dist/skiss-webb.js`) är aktuellt och ritar som Node.
 - Ändra inte färger, typsnitt eller typskala utan CP:s ja. Det slår igenom i alla dokument.
 - En ändring får inte göra att befintliga specar i andra repon ser annorlunda ut,
   om det inte är syftet och CP har sagt ja.
