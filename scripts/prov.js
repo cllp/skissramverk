@@ -12,9 +12,15 @@ const paket=fs.readFileSync(path.join(ROOT,'dist/skiss-webb.js'),'utf8');
 prov('paketet går att lägga i en <script>-tagg (ingen </script> i texten)',!/<\/script/i.test(paket));
 const ctx={self:{}};vm.runInNewContext(paket,ctx);const Skiss=ctx.self.Skiss;
 const ex=fs.readdirSync(path.join(ROOT,'examples')).filter(f=>f.endsWith('.json'));
-for(const f of ex){const spec=JSON.parse(fs.readFileSync(path.join(ROOT,'examples',f),'utf8'));const nod=build(spec,path.join(ROOT,'examples'));
+for(const f of ex){const spec=JSON.parse(fs.readFileSync(path.join(ROOT,'examples',f),'utf8'));if(!Array.isArray(spec.pages))continue;/* listor och datafiler prövas för sig nedan */const nod=build(spec,path.join(ROOT,'examples'));
  const r=build.nodresurser(path.join(ROOT,'examples'));const webb=Skiss.html(spec,{ikon:r.ikon,bild:r.bild});
  prov('samma HTML i Node och i paketet: '+f,webb===nod);}
+// Dokumenttypen lista: exemplet renderas med QA i webbläsaren, och den publika vyn bär inte de interna fälten.
+try{const ut=execFileSync(process.execPath,[path.join(ROOT,'render.js'),path.join(ROOT,'examples/exempel-lista.json'),path.join(ROOT,'out-prov-lista')],{stdio:'pipe'}).toString();
+ prov('lista: exempel-lista renderas med QA: inga fel',/QA: inga fel/.test(ut));
+ const pub=fs.readFileSync(path.join(ROOT,'out-prov-lista/exempel-lista-publik-enfil.html'),'utf8');prov('lista: den publika vyn bär inte fältet hyresgast',!/hyresgast/.test(pub));
+ fs.rmSync(path.join(ROOT,'out-prov-lista'),{recursive:true,force:true});}
+catch(e){prov('lista: exempel-lista renderas',false,String(e.stdout||e.message).slice(-200));}
 let kastade=false;try{Skiss.html({profil:'lifehub',pages:[{title:'x',blocks:[{type:'cards',items:[{title:'a',icon:'house'}]}]}]});}catch(e){kastade=/Ikon saknas: house/.test(e.message);}
 prov('en ikon utan källa är ett fel, inte en tom ruta',kastade);
 (async()=>{

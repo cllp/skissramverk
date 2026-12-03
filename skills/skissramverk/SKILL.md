@@ -134,6 +134,14 @@ pages:
 Ikoner är Lucide-namn (lucide-static), till exempel inbox, users, gavel, wallet,
 calendar-check, folder-open, scale, repeat. Ett okänt namn ger fel direkt.
 
+## Dokumenttypen lista
+
+För sök, filter och detaljvy i webbläsaren (inventarier, rum, register): en spec med `typ: lista`, en datafil med
+posterna och en bildmapp med `<id>.jpg`. Renderas med samma kommando och ger HTML per vy, en enfilsversion för LIFE Hub
+och en skärmbild. Fälten står i README under "Dokumenttypen lista". Exempel: `examples/exempel-lista.json`. Samma
+regler gäller: specen är källan, ny version är ny fil, inga tankstreck, roller i stället för namn i det som delas, och
+den publika vyn får aldrig bära fält som bara hör till den interna.
+
 ## Kvalitetskontroll
 
 1. Läs QA-raden. Den fångar text som klipps, går utanför sidan eller ner i fotnoten,

@@ -1,0 +1,9 @@
+[
+ {"id": "A101", "namn": "Verkstaden", "grupp": "Rum", "hus": "A", "vaning": "1", "yta": 32.5, "status": "Uthyrt", "pris": 6100, "hyresgast": "Exempelbolaget", "sedan": "2024-03-01", "not": "Fönster mot gården."},
+ {"id": "A102", "namn": "Ateljén", "grupp": "Rum", "hus": "A", "vaning": "1", "yta": 18.8, "status": "Ledigt", "pris": 3700, "not": "Ledigt från årsskiftet."},
+ {"id": "A201", "namn": "Hörnrummet", "grupp": "Rum", "hus": "A", "vaning": "2", "yta": 42.5, "status": "Uthyrt", "pris": 9300, "hyresgast": "En förening", "sedan": "2021-09-01"},
+ {"id": "B101", "namn": "Lilla rummet", "grupp": "Rum", "hus": "B", "vaning": "1", "yta": 13.6, "status": "Uthyrt", "pris": 2500, "hyresgast": "Ett bolag", "sedan": "2023-01-15"},
+ {"id": "A110", "namn": "Salen", "grupp": "Gemensamt", "hus": "A", "vaning": "1", "yta": 122.3, "status": "Bokas", "not": "Bokas per tillfälle."},
+ {"id": "A208", "namn": "Gröna rummet", "grupp": "Gemensamt", "hus": "A", "vaning": "2", "yta": 38.7, "status": "Bokas"},
+ {"id": "U1", "namn": "Gården", "grupp": "Utomhus", "hus": "", "vaning": "", "yta": 0, "status": "Bokas", "not": "Sommartid."}
+]
