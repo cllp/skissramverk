@@ -2,13 +2,13 @@
  "name": "skissramverk",
  "version": "0.1.0",
  "private": true,
- "description": "Redaktionell skisstil för CP:s dokument: JSON/YAML till PNG och PDF",
+ "description": "Redaktionell skisstil för CP:s dokument: JSON/YAML till PNG och PDF, och sökbara listor för skärm",
  "bin": {
   "skiss": "render.js"
  },
  "scripts": {
   "render": "node render.js",
-  "exempel": "node render.js examples/exempel-neutralt.json out && node render.js examples/exempel-bilder.json out && node render.js examples/exempel-lifehub.json out && node render.js examples/exempel-dagplan.json out",
+  "exempel": "node render.js examples/exempel-neutralt.json out && node render.js examples/exempel-bilder.json out && node render.js examples/exempel-lifehub.json out && node render.js examples/exempel-dagplan.json out && node render.js examples/exempel-lista.json out",
   "webb": "node scripts/bygg-webb.js",
   "test": "node scripts/prov.js"
  },
@@ -24,13 +24,14 @@
  },
  "repository": "github:cllp/skissramverk",
  "files": [
-  "render.js",
-  "lib/",
   "dist/",
-  "tokens.css",
-  "skiss.css",
+  "examples/",
+  "lib/",
+  "lista.css",
   "profiler/",
-  "examples/"
+  "render.js",
+  "skiss.css",
+  "tokens.css"
  ],
  "engines": {
   "node": ">=18"

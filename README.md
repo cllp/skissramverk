@@ -68,6 +68,37 @@ Flaggor:
 Exitkod 0 betyder att QA inte hittade fel, 1 att QA hittade fel och 2 att körningen gick
 sönder. Filer kan vara genererade även vid QA-fel; deras existens betyder inte att de är godkända.
 
+## Dokumenttypen lista: sök, filter och detaljvy för skärm
+
+Sidorna ovan är för presentation och PDF. En spec med `"typ": "lista"` ger i stället en sida för webbläsaren: en
+sökbar lista med filterknappar, flikar och en detaljvy, i samma stil och med samma tokens. CP 2026-12-03, när rummen
+skulle få en sida som inventarierna: "Om du bygger den kan det vara en variant av skissmallen som vi kan ha för olika
+funktioner. Presentation eller Interaktiv Sök och lista med filter mm." Inventariesidan hade dess förinnan byggts för
+hand utanför ramverket, och en andra handbyggd sida hade blivit en andra sanning om stilen.
+
+Specen säger vad en post är och hur den visas. Posterna ligger i en datafil bredvid specen, bilderna i en mapp med
+postens id som filnamn. Exempel: `examples/exempel-lista.json` med `exempel-lista-data.json` och `bilder-lista/`.
+
+| Fält | Vad |
+|---|---|
+| `typ` | `lista`. Utan fältet är dokumentet sidor. |
+| `profil`, `title`, `eyebrow`, `rubrik`, `mark`, `lede`, `meta`, `footer` | Som på en sida. `rubrik` är den synliga rubriken, `title` HTML-titeln. |
+| `data` | Filnamn relativt specen (JSON med en lista av poster) eller själva listan. |
+| `id` | Nyckeln som är postens id, förval `id`. Bilden heter `<id>.jpg` (eller png, webp, svg) i `bildmapp`. |
+| `bildmapp` | Mapp med originalbilder, relativt specen. Utan den visas inga bilder. |
+| `falt` | Lista av `{nyckel, rubrik, typ, enhet, sok, filter, vyer}`. `typ` är `text`, `tal`, `datum`, `status` eller `lang`. `sok` gör fältet sökbart, `filter` ger filterknappar, `vyer` begränsar fältet till de vyerna. |
+| `kort` | `{rubrik, over, under: [..], rad}`: vilka fält som står på kortet. |
+| `detalj` | `{falt: [..]}`: vilka fält detaljvyn visar. Utan `detalj` visas alla fält i vyn. |
+| `flikar` | `{falt, ordning: [..]}`: delar listan i flikar efter ett fälts värden. |
+| `vyer` | `{namn: {rubrik, lede, title}}`. En vy visar bara fält som har vyn i sin lista eller ingen lista alls, och **datan skalas av** innan den hamnar i HTML eller datafil, så inget följer med dolt. |
+| `sortering` | Nyckel att sortera på, förval id. Tal sorteras som tal. |
+
+Renderaren skriver per vy (eller en gång utan vyer): `<namn>-<vy>.html` som läser `<namn>-<vy>.json` och `thumb/`, `bild/`
+bredvid sig, `<namn>-<vy>-enfil.html` med allt inbäddat (för LIFE Hub, under 6 MB), och `<namn>-<vy>-skarm.png`.
+Miniatyrerna görs av Chromium, inga nya beroenden. QA körs i webbläsaren: inga skriptfel, lika många kort som poster,
+sökningen hittar och detaljvyn öppnas. Poster utan bild får en tom ruta med texten Bild saknas, och renderaren säger vilka.
+En datafil som uppdateras bredvid HTML-filen slår igenom vid nästa visning utan att sidan byggs om.
+
 ## Så är ett dokument uppbyggt
 
 Hierarkin är **dokument → sidor → block → innehåll**. Dokumentets `pages` innehåller sidor,
