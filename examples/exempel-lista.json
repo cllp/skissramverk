@@ -7,7 +7,7 @@
  "mark": "sök och filter",
  "lede": "Dokumenttypen lista: specen säger vad en post är och hur den visas. Posterna ligger i en datafil bredvid specen, bilderna i en mapp med postens id som filnamn.",
  "footer": "Exempel, utgåva 1",
- "data": "exempel-lista-data.json",
+ "data": "exempel-lista-data.md",
  "id": "id",
  "bildmapp": "bilder-lista",
  "sortering": "id",

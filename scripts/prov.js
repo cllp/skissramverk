@@ -21,6 +21,17 @@ try{const ut=execFileSync(process.execPath,[path.join(ROOT,'render.js'),path.joi
  const pub=fs.readFileSync(path.join(ROOT,'out-prov-lista/exempel-lista-publik-enfil.html'),'utf8');prov('lista: den publika vyn bär inte fältet hyresgast',!/hyresgast/.test(pub));
  fs.rmSync(path.join(ROOT,'out-prov-lista'),{recursive:true,force:true});}
 catch(e){prov('lista: exempel-lista renderas',false,String(e.stdout||e.message).slice(-200));}
+// md-tabellen: tal typas, anteckningar under tabellen hamnar på rätt post, fel kolumnantal är ett fel, och --vy/--namn/--livedata gör det de ska.
+{const MD=require('../lib/md-tabell');const L=require('../lib/lista');
+ const spec=JSON.parse(fs.readFileSync(path.join(ROOT,'examples/exempel-lista.json'),'utf8'));const rader=MD.las(fs.readFileSync(path.join(ROOT,'examples/exempel-lista-data.md'),'utf8'));
+ const typade=L.typa(spec,rader);prov('md: yta blir ett tal',typade[0].yta===32.5,String(typade[0].yta));prov('md: anteckningen under tabellen når posten',/slipades/.test(typade[0].not));
+ let fel='';try{MD.las('| a | b |\n|---|---|\n| 1 |\n');}catch(e){fel=e.message;}prov('md: fel antal kolumner är ett fel',/kolumner/.test(fel),fel);
+ try{const ut=path.join(ROOT,'out-prov-md');execFileSync(process.execPath,[path.join(ROOT,'render.js'),path.join(ROOT,'examples/exempel-lista.json'),ut,'--vy','intern','--namn','index','--livedata','../exempel-lista-data.md'],{stdio:'pipe'});
+  const h=fs.readFileSync(path.join(ut,'index.html'),'utf8');prov('md: --vy intern --namn index ger index.html som läser källfilen live',/"datafil":"\.\.\/exempel-lista-data\.md"/.test(h));
+  const ut2=path.join(ROOT,'out-prov-md2');execFileSync(process.execPath,[path.join(ROOT,'render.js'),path.join(ROOT,'examples/exempel-lista.json'),ut2,'--vy','publik','--namn','index','--livedata','../exempel-lista-data.md'],{stdio:'pipe'});
+  const h2=fs.readFileSync(path.join(ut2,'index.html'),'utf8');prov('md: den publika vyn läser aldrig källfilen live',!/exempel-lista-data\.md/.test(h2)&&/"datafil":"index\.json"/.test(h2));
+  fs.rmSync(ut,{recursive:true,force:true});fs.rmSync(ut2,{recursive:true,force:true});}
+ catch(e){prov('md: rendering med flaggor',false,String(e.stderr||e.message).slice(-300));}}
 let kastade=false;try{Skiss.html({profil:'lifehub',pages:[{title:'x',blocks:[{type:'cards',items:[{title:'a',icon:'house'}]}]}]});}catch(e){kastade=/Ikon saknas: house/.test(e.message);}
 prov('en ikon utan källa är ett fel, inte en tom ruta',kastade);
 (async()=>{
