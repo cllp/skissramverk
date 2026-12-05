@@ -83,7 +83,7 @@ postens id som filnamn. Exempel: `examples/exempel-lista.json` med `exempel-list
 |---|---|
 | `typ` | `lista`. Utan fältet är dokumentet sidor. |
 | `profil`, `title`, `eyebrow`, `rubrik`, `mark`, `lede`, `meta`, `footer` | Som på en sida. `rubrik` är den synliga rubriken, `title` HTML-titeln. |
-| `data` | Filnamn relativt specen (JSON med en lista av poster) eller själva listan. |
+| `data` | Filnamn relativt specen: en Markdown-fil vars första tabell är posterna (kolumnrubrikerna är nycklarna, längre anteckningar under tabellen som `## <id>` och ett stycke), eller JSON med en lista av poster, eller själva listan. Tal skrivs med punkt eller komma och typas efter `falt`. CP 2026-12-03: "en sanning för data", som går att läsa och rätta på GitHub i telefonen; JSON är en genererad kopia. |
 | `id` | Nyckeln som är postens id, förval `id`. Bilden heter `<id>.jpg` (eller png, webp, svg) i `bildmapp`. |
 | `bildmapp` | Mapp med originalbilder, relativt specen. Utan den visas inga bilder. |
 | `falt` | Lista av `{nyckel, rubrik, typ, enhet, sok, filter, vyer}`. `typ` är `text`, `tal`, `datum`, `status` eller `lang`. `sok` gör fältet sökbart, `filter` ger filterknappar, `vyer` begränsar fältet till de vyerna. |
@@ -98,6 +98,12 @@ bredvid sig, `<namn>-<vy>-enfil.html` med allt inbäddat (för LIFE Hub, under 6
 Miniatyrerna görs av Chromium, inga nya beroenden. QA körs i webbläsaren: inga skriptfel, lika många kort som poster,
 sökningen hittar och detaljvyn öppnas. Poster utan bild får en tom ruta med texten Bild saknas, och renderaren säger vilka.
 En datafil som uppdateras bredvid HTML-filen slår igenom vid nästa visning utan att sidan byggs om.
+
+Flaggor för listor: `--vy <namn>` skriver bara den vyn, utan suffix i filnamnen; `--namn <bas>` sätter filnamnens bas, till exempel
+`index`; `--livedata <adress>` är källfilen (md eller json) som sidan hämtar vid varje visning, relativt HTML-filen. Så byggs en
+webbmapp: `render.js spec/rum.json web/internal/rum --vy intern --namn index --livedata ../../data/rum.md`. Hård regel i koden: en vy
+som inte ser alla fält läser aldrig källfilen live, utan sin egen avskalade datafil, annars hade den publika sidan hämtat hela
+källan med de interna fälten i. Renderaren säger det när flaggan ges för en sådan vy. Enfilsversionen är alltid en ögonblicksbild.
 
 ## Så är ett dokument uppbyggt
 
